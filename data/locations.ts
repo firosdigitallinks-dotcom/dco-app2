@@ -438,7 +438,7 @@ export const locationPages: LocationPageData[] = [
     "metaDescription": "Cleaning supplies for Shinas border-town traders, clinics and schools. Tissue, soap, bags and bins. Request a quote.",
     "h1": "Cleaning Material Supplier in Shinas, Oman",
     "subhead": "Supplies for traders, clinics and schools in Oman's northern border area.",
-    "sectionTitle": "Cleaning Materials for Shinas Businesses and Institutions",
+    "sectionTitle": "Cleaning Materials for Shinas Businesses & Institutions",
     "intro": "Shinas has a mix of trading activity, local services and community establishments that need regular cleaning and hygiene supplies. Shops, clinics, schools and hospitality businesses all require materials for maintaining clean premises. Diamond Capital Oasis supplies local customers with everyday housekeeping essentials to support their routine cleaning and waste management needs.",
     "whoWeSupply": [
       "Traders and service businesses",
