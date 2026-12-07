@@ -189,37 +189,35 @@ const howWeWork = [
 
 const locations = [
   {
-    region: "Dakhiliyah",
+    region: "Muscat",
     items: [
-      { name: "Fanja", slug: "fanja" },
-      { name: "Bidbid", slug: "bidbid" },
-      { name: "Izki", slug: "izki" },
+      { name: "Ruwi", slug: "ruwi" },
+      { name: "Ghala", slug: "ghala" },
+      { name: "Misfa", slug: "misfa" },
+      { name: "Al Amarat", slug: "al-amarat" },
+      { name: "Mabela", slug: "mabela" },
+      { name: "Seeb", slug: "seeb" },
     ],
   },
   {
-    region: "Sharqiyah",
+    region: "Al Batinah",
     items: [
-      { name: "Bidiyah", slug: "bidiyah" },
-      { name: "Sinaw", slug: "sinaw" },
-      { name: "Al Kamil", slug: "al-kamil" },
-      { name: "Al Ashkhara", slug: "al-ashkhara" },
-      { name: "Jalan Bani Bu Ali", slug: "jalan-bani-bu-ali" },
+      { name: "Barka", slug: "barka" },
+      { name: "Musannah", slug: "musannah" },
+      { name: "Rustaq", slug: "rustaq" },
+      { name: "Saham", slug: "saham" },
+      { name: "Sohar", slug: "sohar" },
     ],
   },
   {
-    region: "Coast and South",
+    region: "Interior and North",
     items: [
-      { name: "Quriyat", slug: "quriyat" },
-      { name: "Duqm", slug: "duqm" },
-      { name: "Salalah", slug: "salalah" },
-    ],
-  },
-  {
-    region: "Border and North",
-    items: [
-      { name: "Buraimi", slug: "buraimi" },
-      { name: "Liwa", slug: "liwa" },
-      { name: "Shinas", slug: "shinas" },
+      { name: "Ibri", slug: "ibri" },
+      { name: "Musandam", slug: "musandam" },
+      { name: "Nizwa", slug: "nizwa" },
+      { name: "Samail", slug: "samail" },
+      { name: "Ibra", slug: "ibra" },
+      { name: "Sur", slug: "sur" },
     ],
   },
 ];
@@ -228,7 +226,7 @@ const faqs = [
   {
     question: "1. Do you deliver cleaning supplies to towns outside Muscat?",
     answer:
-      "Yes, Diamond Capital Oasis serves multiple towns beyond Muscat, including locations in Dakhiliyah, Sharqiyah, Dhofar, Al Wusta and Al Buraimi. Contact our team to enquire about product availability and delivery arrangements for your location.",
+      "Yes, Diamond Capital Oasis serves multiple towns in and beyond Muscat, including locations in Al Batinah, Al Dhahirah, Musandam, Dakhiliyah and Sharqiyah. Contact our team to enquire about product availability and delivery arrangements for your location.",
   },
   {
     question: "2. What is the minimum order for delivery to my town?",
@@ -607,7 +605,7 @@ export default async function Home() {
               <h2>Where We Deliver</h2>
               <p>
                 Diamond Capital Oasis supplies cleaning materials, hygiene
-                products, tissue supplies and housekeeping essentials across 14
+                products, tissue supplies and housekeeping essentials across 17
                 locations in Oman. Explore our location pages to find relevant
                 products and enquire about supply options in your area.
               </p>
