@@ -49,3 +49,4 @@ next-env.d.ts
 /work/
 /storage/uploads/*
 !/storage/uploads/.gitkeep
+/storage/cms-state.json

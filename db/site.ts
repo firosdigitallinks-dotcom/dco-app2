@@ -14,6 +14,10 @@ import {
   sanitizeBlogText,
 } from "../lib/blog-content";
 import { categoryUrl } from "../lib/category-url";
+import {
+  getFallbackInquiries,
+  mergeFallbackSiteData,
+} from "../lib/fallback-store";
 import { ensureMysqlSchema, getDb, withMysqlLock } from "./index";
 import { additionalBlogPosts } from "./additional-blogs";
 import {
@@ -2122,27 +2126,22 @@ function toRecord<T extends { key: string; value: string }>(rows: T[]) {
 
 function getFallbackSiteData() {
   const fallbackSettings: SiteSetting[] = seedSettings.map((s) => ({
-    id: s.key,
     key: s.key,
     value: s.value ?? "",
     label: s.label,
-    groupName: "general",
-    inputType: "text",
     sortOrder: s.sortOrder ?? 0,
     updatedAt: new Date().toISOString(),
   }));
   const fallbackContent: ContentBlock[] = seedContent.map((c) => ({
-    id: c.key,
     key: c.key,
     value: c.value ?? "",
     label: c.label,
-    groupName: "general",
-    inputType: "text",
+    groupName: c.groupName ?? "general",
+    inputType: c.inputType ?? "text",
     sortOrder: c.sortOrder ?? 0,
     updatedAt: new Date().toISOString(),
   }));
   const fallbackSeo: SeoEntry[] = seedSeoEntries.map((e) => ({
-    id: e.key,
     key: e.key,
     label: e.label,
     entityType: e.entityType,
@@ -2269,7 +2268,7 @@ function getFallbackSiteData() {
     updatedAt: nowIso,
   }));
 
-  return {
+  return mergeFallbackSiteData({
     categories: fallbackCategories,
     products: fallbackProducts,
     contentBlocks: fallbackContent,
@@ -2278,11 +2277,10 @@ function getFallbackSiteData() {
     seoEntries: allSeoEntries,
     clientLogos: fallbackClientLogos,
     blogs: fallbackBlogs,
-    content: toRecord(fallbackContent),
-    setting: toRecord(fallbackSettings),
-    seo: Object.fromEntries(allSeoEntries.map((entry) => [entry.key, entry])),
-  };
+  });
 }
+
+export { getFallbackSiteData };
 
 export async function getSiteData() {
   try {
@@ -2766,7 +2764,7 @@ export async function getRecentInquiries(limit = 20) {
       .limit(limit);
   } catch (error) {
     console.warn("Could not query inquiries from DB:", error);
-    return [];
+    return getFallbackInquiries(limit);
   }
 }
 

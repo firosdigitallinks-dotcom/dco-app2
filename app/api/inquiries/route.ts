@@ -1,6 +1,7 @@
 import { databaseTimestamp, getDb } from "../../../db";
 import { ensureSeedData } from "../../../db/site";
 import { inquiries } from "../../../db/schema";
+import { addFallbackInquiry } from "../../../lib/fallback-store";
 import { sendEnquiryEmails } from "../../../lib/enquiry-email";
 import {
   consumeRateLimit,
@@ -66,8 +67,7 @@ export async function POST(request: Request) {
       );
     }
 
-    await ensureSeedData();
-    await getDb().insert(inquiries).values({
+    const inquiryRecord = {
       id: crypto.randomUUID(),
       productId: text(body.productId, 100) || null,
       productName,
@@ -80,19 +80,31 @@ export async function POST(request: Request) {
       channel: "website",
       status: "new",
       createdAt: databaseTimestamp(),
-    });
+    };
 
-    await sendEnquiryEmails({
-      name,
-      company,
-      email,
-      phone,
-      market,
-      message,
-      productName,
-      sku,
-      pageUrl,
-    });
+    try {
+      await ensureSeedData();
+      await getDb().insert(inquiries).values(inquiryRecord);
+    } catch (dbErr) {
+      console.warn("DB unavailable while saving enquiry, storing in fallback file:", dbErr);
+      await addFallbackInquiry(inquiryRecord);
+    }
+
+    try {
+      await sendEnquiryEmails({
+        name,
+        company,
+        email,
+        phone,
+        market,
+        message,
+        productName,
+        sku,
+        pageUrl,
+      });
+    } catch (mailErr) {
+      console.warn("Enquiry email notification skipped/failed:", mailErr);
+    }
 
     return Response.json({ ok: true }, { status: 201 });
   } catch (error) {

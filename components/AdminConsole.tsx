@@ -1740,9 +1740,23 @@ export function AdminConsole({
                                       ? "AW-XXXXXXXXX"
                                       : key === "meta_pixel_id"
                                         ? "Numeric pixel ID"
-                                        : undefined
+                                        : key === "google_site_verification"
+                                          ? "Verification code or <meta> tag"
+                                          : undefined
                               }
                             />
+                          )}
+                          {key === "google_site_verification" && (
+                            <small>
+                              Paste the verification token or the full Google Search
+                              Console &lt;meta&gt; tag.
+                            </small>
+                          )}
+                          {key === "gtm_id" && (
+                            <small>
+                              Paste your GTM-XXXXXXX container ID or full GTM script
+                              snippet.
+                            </small>
                           )}
                           {key === "site_url" && (
                             <small>

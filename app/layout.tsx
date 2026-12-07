@@ -3,9 +3,16 @@ import { headers } from "next/headers";
 import { EnquiryCart } from "../components/EnquiryCart";
 import { EnquiryDialog } from "../components/EnquiryDialog";
 import { FloatingContactButtons } from "../components/FloatingContactButtons";
-import { TrackingScripts } from "../components/TrackingScripts";
+import {
+  TrackingHeadScripts,
+  TrackingScripts,
+} from "../components/TrackingScripts";
 import { getSiteData } from "../db/site";
 import { absoluteUrl, jsonLd, siteBaseUrl } from "../lib/seo";
+import {
+  extractBingVerificationToken,
+  extractGoogleVerificationToken,
+} from "../lib/tracking-codes";
 import "./globals.css";
 
 export const dynamic = "force-dynamic";
@@ -81,10 +88,14 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     verification: {
       google:
-        data.setting.google_site_verification ||
+        extractGoogleVerificationToken(data.setting.google_site_verification) ||
         "RaAzq6JSBe41dVSgbY8_xdiBZrZjvZb_Jav1z7e2k7c",
-      other: data.setting.bing_site_verification
-        ? { "msvalidate.01": data.setting.bing_site_verification }
+      other: extractBingVerificationToken(data.setting.bing_site_verification)
+        ? {
+            "msvalidate.01": extractBingVerificationToken(
+              data.setting.bing_site_verification,
+            ),
+          }
         : undefined,
     },
   };
@@ -145,7 +156,11 @@ export default async function RootLayout({
 
   return (
     <html lang="en">
+      <head>
+        <TrackingHeadScripts settings={data.setting} />
+      </head>
       <body>
+        <TrackingScripts settings={data.setting} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: jsonLd(organizationSchema) }}
@@ -154,7 +169,6 @@ export default async function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: jsonLd(websiteSchema) }}
         />
-        <TrackingScripts settings={data.setting} />
         {children}
         <FloatingContactButtons
           phone={data.setting.phone || "+971 50 568 9879"}

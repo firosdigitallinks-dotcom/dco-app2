@@ -27,8 +27,13 @@ import {
   sanitizeBlogText,
 } from "../../../../lib/blog-content";
 import { categoryUrl } from "../../../../lib/category-url";
+import {
+  FallbackValidationError,
+  runFallbackAdminAction,
+} from "../../../../lib/fallback-cms-actions";
 import { slugify } from "../../../../lib/links";
 import { validateJsonRequest } from "../../../../lib/request-security";
+import { normalizeTrackingSetting } from "../../../../lib/tracking-codes";
 
 export const dynamic = "force-dynamic";
 
@@ -245,19 +250,27 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
+  let action = "";
+  let payload: Record<string, unknown> = {};
+  let now = databaseTimestamp();
   try {
     await requireCmsApi(request);
     const invalidRequest = validateJsonRequest(request, 3 * 1024 * 1024);
     if (invalidRequest) return invalidRequest;
-    await ensureSeedData();
     const body = (await request.json()) as {
       action?: string;
       payload?: Record<string, unknown>;
     };
-    const action = text(body.action, 60);
-    const payload = body.payload ?? {};
+    action = text(body.action, 60);
+    payload = body.payload ?? {};
+    now = databaseTimestamp();
+    try {
+      await ensureSeedData();
+    } catch (dbErr) {
+      console.warn("DB unavailable in CMS action, using fallback store:", dbErr);
+      return await runFallbackAdminAction(action, payload, now, catalogEditorialBlocks);
+    }
     const db = getDb();
-    const now = databaseTimestamp();
 
     if (action === "saveProduct") {
       const productId = id(payload.id);
@@ -763,10 +776,19 @@ export async function POST(request: Request) {
         );
       }
       for (const [key, value] of Object.entries(values)) {
+        const normalized = normalizeTrackingSetting(key, text(value, 1000));
         await db
-          .update(siteSettings)
-          .set({ value: text(value, 1000), updatedAt: now })
-          .where(eq(siteSettings.key, key));
+          .insert(siteSettings)
+          .values({
+            key,
+            label: key,
+            value: normalized,
+            sortOrder: 999,
+            updatedAt: now,
+          })
+          .onDuplicateKeyUpdate({
+            set: { value: normalized, updatedAt: now },
+          });
       }
       return Response.json({ ok: true });
     }
@@ -789,10 +811,19 @@ export async function POST(request: Request) {
       }
 
       for (const [key, value] of Object.entries(settings)) {
+        const normalized = normalizeTrackingSetting(key, text(value, 1000));
         await db
-          .update(siteSettings)
-          .set({ value: text(value, 1000), updatedAt: now })
-          .where(eq(siteSettings.key, key));
+          .insert(siteSettings)
+          .values({
+            key,
+            label: key,
+            value: normalized,
+            sortOrder: 999,
+            updatedAt: now,
+          })
+          .onDuplicateKeyUpdate({
+            set: { value: normalized, updatedAt: now },
+          });
       }
 
       for (const [entryKey, entryValue] of Object.entries(entries)) {
@@ -841,9 +872,10 @@ export async function POST(request: Request) {
   } catch (error) {
     if (
       error instanceof BlogInputError ||
-      error instanceof CatalogEditorialInputError
+      error instanceof CatalogEditorialInputError ||
+      error instanceof FallbackValidationError
     ) {
-      return Response.json({ error: error.message }, { status: 400 });
+      return Response.json({ error: error.message }, { status: error instanceof FallbackValidationError ? error.status : 400 });
     }
     return cmsErrorResponse(error);
   }
