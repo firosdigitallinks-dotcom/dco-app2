@@ -51,7 +51,7 @@ export default async function LocationPage({
 
   const data = await getSiteData();
   const { setting } = data;
-  const whatsapp = setting.whatsapp ?? "971505689879";
+  const whatsapp = setting.whatsapp ?? "96898918955";
 
   return (
     <>

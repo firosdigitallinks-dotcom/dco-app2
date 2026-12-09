@@ -61,7 +61,7 @@ export default async function ProductPage({
     data.catalogEditorials,
   );
   const email = "info@hygienelinks.com";
-  const whatsapp = data.setting.whatsapp ?? "971505689879";
+  const whatsapp = data.setting.whatsapp ?? "96898918955";
   const importedDetailLines = product.applications
     .split("\n")
     .map((line) => line.trim())

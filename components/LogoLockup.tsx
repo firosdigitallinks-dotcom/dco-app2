@@ -10,16 +10,14 @@ export function LogoLockup({
       <img
         src={withBasePath(
           inverse
-            ? "/brand/dco-logo-horizontal-white.png"
-            : "/brand/dco-logo-horizontal.png",
+            ? "/brand/dco-logo-full-white.png"
+            : "/brand/dco-logo-full.webp",
         )}
         alt="Diamond Capital Oasis - Division of Hygiene Links - OMAN"
-        width="230"
-        height="58"
+        width="130"
+        height="74"
         className="logo-lockup__img"
       />
     </span>
   );
 }
-
-

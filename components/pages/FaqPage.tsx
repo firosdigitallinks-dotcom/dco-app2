@@ -107,8 +107,8 @@ export const FAQ_ITEMS: FaqItem[] = [
 export default async function FaqPage() {
   const data = await getSiteData();
   const { setting } = data;
-  const whatsappUrl = whatsappLink(setting.whatsapp ?? "971505689879");
-  const phone = setting.phone ?? "+971 50 568 9879";
+  const whatsappUrl = whatsappLink(setting.whatsapp ?? "96898918955");
+  const phone = setting.phone ?? "+968 9891 8955";
   const email = setting.email ?? "info@hygienelinks.com";
 
   const categories = Array.from(new Set(FAQ_ITEMS.map((item) => item.category)));

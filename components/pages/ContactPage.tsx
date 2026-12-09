@@ -57,7 +57,7 @@ export default async function ContactPage() {
   const data = await getSiteData();
   const { content, setting } = data;
   const email = setting.email ?? "info@diamondcapitaloasis.com";
-  const whatsapp = setting.whatsapp ?? "971505689879";
+  const whatsapp = setting.whatsapp ?? "96898918955";
   const offices: OfficeLocation[] = officeDefinitions.map(({ key, country }) => {
     const map = mapUrls(content[`office_${key}_map`] || key.replaceAll("_", " "));
     return {

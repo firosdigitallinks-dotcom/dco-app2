@@ -1445,7 +1445,7 @@ const seedContent: Array<typeof contentBlocks.$inferInsert> = [
       city: "Barka",
       company: "Diamond Capital Oasis (Division of Hygiene Links)",
       address: "Diamond Capital Oasis, CR No. 1172245, Barka, Sultanate of Oman",
-      phone: "+968 2698 5306",
+      phone: "+968 9891 8955",
       fax: "+968 52 614 2931",
       email: "oman@hygienelinks.com",
       map: "Barka Oman",
@@ -1582,13 +1582,13 @@ const seedSettings: Array<typeof siteSettings.$inferInsert> = [
   {
     key: "phone",
     label: "Customer hotline",
-    value: "+971 50 568 9879",
+    value: "+968 9891 8955",
     sortOrder: 20,
   },
   {
     key: "whatsapp",
     label: "WhatsApp number",
-    value: "971505689879",
+    value: "96898918955",
     sortOrder: 30,
   },
   {

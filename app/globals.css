@@ -289,13 +289,15 @@ summary:focus-visible {
 
 .logo-lockup__img {
   display: block;
-  height: 54px;
+  height: 74px;
   width: auto;
-  max-width: 250px;
+  max-width: 190px;
   object-fit: contain;
 }
 
 .logo-lockup--inverse .logo-lockup__img {
+  height: 92px;
+  max-width: 220px;
   filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.45));
 }
 
@@ -390,7 +392,7 @@ summary:focus-visible {
 
 .site-header__inner {
   display: flex;
-  min-height: 84px;
+  min-height: 88px;
   align-items: center;
   justify-content: space-between;
   gap: 20px;
@@ -7782,7 +7784,11 @@ summary:focus-visible {
   }
 
   .site-header__inner {
-    min-height: 72px;
+    min-height: 76px;
+  }
+
+  .logo-lockup__img {
+    height: 62px;
   }
 
   .logo-lockup__mark {

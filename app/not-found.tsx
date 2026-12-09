@@ -8,9 +8,9 @@ export const metadata: Metadata = {
 };
 
 const settings = {
-  phone: "+971 50 568 9879",
+  phone: "+968 9891 8955",
   email: "info@hygienelinks.com",
-  whatsapp: "971505689879",
+  whatsapp: "96898918955",
   markets: "UAE · OMAN · QATAR",
   address: "Dubai Investment Park 1, Dubai, UAE",
 };
