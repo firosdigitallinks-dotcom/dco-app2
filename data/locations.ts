@@ -19,7 +19,7 @@ export const locationPages: LocationPageData[] = [
     "num": 1,
     "name": "Ruwi",
     "slug": "ruwi",
-    "metaDescription": "Cleaning equipment, tissue, dispensers and bags for Ruwi offices, hotels and shops. Diamond Capital Oasis delivers. Request a quote.",
+    "metaDescription": "Looking for cleaning equipment suppliers in Ruwi, Oman? Get quality cleaning tools, tissue products, soap dispensers and garbage bags for all business needs.",
     "h1": "Cleaning Equipment Suppliers in Ruwi, Oman",
     "subhead": "Supplies for offices, shops and hotels in Muscat's busiest commercial district.",
     "sectionTitle": "Reliable Cleaning Supplies for Businesses in Ruwi",
