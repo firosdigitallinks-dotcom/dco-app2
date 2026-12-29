@@ -298,8 +298,8 @@ const importedCategorySeo: Array<typeof seoEntries.$inferInsert> =
     entityType: "category",
     entityId: category.id,
     label: category.name,
-    metaTitle: category.name,
-    metaDescription: category.description.slice(0, 500),
+    metaTitle: "",
+    metaDescription: "",
     keywords: mappedKeywords(`category:${category.slug}`),
     canonicalPath: categoryUrl(category.slug),
     robotsIndex: true,
@@ -311,7 +311,7 @@ const importedProductSeo: Array<typeof seoEntries.$inferInsert> =
     entityType: "product",
     entityId: product.id,
     label: product.name,
-    metaTitle: product.metaTitle || product.name,
+    metaTitle: product.metaTitle || "",
     metaDescription: product.metaDescription.slice(0, 500),
     keywords: mappedKeywords(`product:${product.slug}`),
     canonicalPath: `/product/${product.slug}.html`,
@@ -1751,9 +1751,8 @@ const seedSeoEntries: Array<typeof seoEntries.$inferInsert> = [
     entityType: "page",
     entityId: "home",
     label: "Home page",
-    metaTitle: "Professional Hygiene Products in UAE, Oman & Qatar",
-    metaDescription:
-      "Explore professional cleaning chemicals, tissue products, tools, washroom supplies and facility essentials from Diamond Capital Oasis.",
+    metaTitle: "",
+    metaDescription: "",
     keywords: mappedKeywords(
       "page:home",
       "professional hygiene products, cleaning products UAE, facility supplies Dubai",
@@ -1830,6 +1829,17 @@ const seedSeoEntries: Array<typeof seoEntries.$inferInsert> = [
     keywords:
       "professional cleaning tips, facility care advice, hygiene products guide",
     canonicalPath: "/blog.html",
+  },
+  {
+    key: "page:faq",
+    entityType: "page",
+    entityId: "faq",
+    label: "FAQ page",
+    metaTitle: "",
+    metaDescription: "",
+    keywords:
+      "cleaning supplies FAQ Oman, hygiene products FAQ UAE, detergent manufacturing",
+    canonicalPath: "/faq.html",
   },
 ];
 

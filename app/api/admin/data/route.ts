@@ -1,3 +1,4 @@
+import { revalidatePath } from "next/cache";
 import { eq } from "drizzle-orm";
 import { databaseTimestamp, getDb } from "../../../../db";
 import {
@@ -268,7 +269,14 @@ export async function POST(request: Request) {
       await ensureSeedData();
     } catch (dbErr) {
       console.warn("DB unavailable in CMS action, using fallback store:", dbErr);
-      return await runFallbackAdminAction(action, payload, now, catalogEditorialBlocks);
+      return await runFallbackAdminAction(action, payload, now, catalogEditorialBlocks).then((res) => {
+        if (res.ok) {
+          try {
+            revalidatePath("/", "layout");
+          } catch {}
+        }
+        return res;
+      });
     }
     const db = getDb();
 
@@ -835,20 +843,40 @@ export async function POST(request: Request) {
           continue;
         }
         const entry = entryValue as Record<string, unknown>;
+        const entityType = entryKey.includes(":") ? entryKey.split(":")[0] : "page";
+        const entityId = entryKey.includes(":") ? entryKey.split(":").slice(1).join(":") : entryKey;
         await db
-          .update(seoEntries)
-          .set({
-            metaTitle: text(entry.metaTitle, 160),
-            metaDescription: text(entry.metaDescription, 500),
-            keywords: text(entry.keywords, 500),
+          .insert(seoEntries)
+          .values({
+            key: entryKey,
+            entityType,
+            entityId,
+            label: entityId,
+            metaTitle: text(entry.metaTitle, 255),
+            metaDescription: text(entry.metaDescription, 1000),
+            keywords: text(entry.keywords, 1000),
             canonicalPath: text(entry.canonicalPath, 500),
-            ogTitle: text(entry.ogTitle, 160),
-            ogDescription: text(entry.ogDescription, 500),
+            ogTitle: text(entry.ogTitle, 255),
+            ogDescription: text(entry.ogDescription, 1000),
             robotsIndex: boolean(entry.robotsIndex),
             updatedAt: now,
           })
-          .where(eq(seoEntries.key, entryKey));
+          .onDuplicateKeyUpdate({
+            set: {
+              metaTitle: text(entry.metaTitle, 255),
+              metaDescription: text(entry.metaDescription, 1000),
+              keywords: text(entry.keywords, 1000),
+              canonicalPath: text(entry.canonicalPath, 500),
+              ogTitle: text(entry.ogTitle, 255),
+              ogDescription: text(entry.ogDescription, 1000),
+              robotsIndex: boolean(entry.robotsIndex),
+              updatedAt: now,
+            },
+          });
       }
+      try {
+        revalidatePath("/", "layout");
+      } catch {}
       return Response.json({ ok: true });
     }
 

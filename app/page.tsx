@@ -11,8 +11,26 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {
   const data = await getSiteData();
+  const savedHomeSeo = data.seo["page:home"];
+  const isLegacySeedTitle =
+    savedHomeSeo?.metaTitle?.trim() ===
+    "Professional Hygiene Products in UAE, Oman & Qatar";
+  const isLegacySeedDescription =
+    savedHomeSeo?.metaDescription?.trim() ===
+    "Explore professional cleaning chemicals, tissue products, tools, washroom supplies and facility essentials from Diamond Capital Oasis.";
+  const homeSeoEntry = savedHomeSeo
+    ? {
+        ...savedHomeSeo,
+        metaTitle: isLegacySeedTitle ? "" : savedHomeSeo.metaTitle,
+        metaDescription: isLegacySeedDescription
+          ? ""
+          : savedHomeSeo.metaDescription,
+      }
+    : undefined;
+
   return buildPageMetadata({
     settings: data.setting,
+    entry: homeSeoEntry,
     fallbackTitle: "Cleaning Material Supplier in Oman | Diamond Capital Oasis",
     fallbackDescription:
       "From cleaning materials and disinfectants to safety equipment, tissue products and washroom essentials, Diamond Capital Oasis supports businesses across Oman with dependable product supply.",

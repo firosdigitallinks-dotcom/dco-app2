@@ -119,21 +119,21 @@ export function buildPageMetadata({
   uniqueTitleQualifier?: string;
 }): Metadata {
   const siteName = settings.site_name || "Hygiene Links";
-  const title = optimizedTitle(
-    entry?.metaTitle?.trim() ||
-      fallbackTitle ||
-      settings.default_meta_title ||
-      siteName,
-    siteName,
-    uniqueTitleQualifier,
-  );
-  const description = optimizedDescription(
-    entry?.metaDescription?.trim() ||
-      fallbackDescription ||
-      settings.default_meta_description ||
-      "",
-    siteName,
-  );
+  const customTitle = cleanSnippet(entry?.metaTitle ?? "");
+  const customDescription = cleanSnippet(entry?.metaDescription ?? "");
+  const title = customTitle
+    ? customTitle
+    : optimizedTitle(
+        fallbackTitle || settings.default_meta_title || siteName,
+        siteName,
+        uniqueTitleQualifier,
+      );
+  const description = customDescription
+    ? customDescription
+    : optimizedDescription(
+        fallbackDescription || settings.default_meta_description || "",
+        siteName,
+      );
   const canonical = absoluteUrl(
     settings,
     entry?.canonicalPath?.trim() || canonicalPath,
@@ -146,11 +146,11 @@ export function buildPageMetadata({
     index &&
     settings.robots_index !== "false" &&
     (entry?.robotsIndex ?? true);
-  const socialTitle = entry?.ogTitle?.trim()
-    ? optimizedTitle(entry.ogTitle, siteName, uniqueTitleQualifier)
-    : title;
-  const socialDescription = entry?.ogDescription?.trim()
-    ? optimizedDescription(entry.ogDescription, siteName)
+  const customSocialTitle = cleanSnippet(entry?.ogTitle ?? "");
+  const customSocialDescription = cleanSnippet(entry?.ogDescription ?? "");
+  const socialTitle = customSocialTitle ? customSocialTitle : title;
+  const socialDescription = customSocialDescription
+    ? customSocialDescription
     : description;
   const keywords = (entry?.keywords || settings.default_keywords || "")
     .split(",")

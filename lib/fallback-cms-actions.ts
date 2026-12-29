@@ -523,15 +523,19 @@ export async function runFallbackAdminAction(
         }
         const entry = entryValue as Record<string, unknown>;
         const existing = current.seoEntries.find((e) => e.key === entryKey);
-        if (!existing) continue;
+        const entityType = existing?.entityType || (entryKey.includes(":") ? entryKey.split(":")[0] : "page");
+        const entityId = existing?.entityId || (entryKey.includes(":") ? entryKey.split(":").slice(1).join(":") : entryKey);
         state.seoEntries[entryKey] = {
-          ...existing,
-          metaTitle: text(entry.metaTitle, 160),
-          metaDescription: text(entry.metaDescription, 500),
-          keywords: text(entry.keywords, 500),
+          key: entryKey,
+          entityType,
+          entityId,
+          label: existing?.label || entityId,
+          metaTitle: text(entry.metaTitle, 255),
+          metaDescription: text(entry.metaDescription, 1000),
+          keywords: text(entry.keywords, 1000),
           canonicalPath: text(entry.canonicalPath, 500),
-          ogTitle: text(entry.ogTitle, 160),
-          ogDescription: text(entry.ogDescription, 500),
+          ogTitle: text(entry.ogTitle, 255),
+          ogDescription: text(entry.ogDescription, 1000),
           robotsIndex: boolean(entry.robotsIndex),
           updatedAt: now,
         };
