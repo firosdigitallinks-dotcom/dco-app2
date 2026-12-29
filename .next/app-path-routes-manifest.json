@@ -19,14 +19,14 @@
   "/admin/page": "/admin",
   "/blog.html/page": "/blog.html",
   "/blog/[offset]/page": "/blog/[offset]",
-  "/blog/details/[slug]/page": "/blog/details/[slug]",
   "/catalog.html/page": "/catalog.html",
+  "/blog/details/[slug]/page": "/blog/details/[slug]",
   "/chairmans-message.html/page": "/chairmans-message.html",
-  "/category/[slug]/page": "/category/[slug]",
   "/contact.html/page": "/contact.html",
+  "/category/[slug]/page": "/category/[slug]",
   "/faq.html/page": "/faq.html",
   "/index.html/page": "/index.html",
-  "/product/[slug]/page": "/product/[slug]",
   "/vision-mission.html/page": "/vision-mission.html",
+  "/product/[slug]/page": "/product/[slug]",
   "/page": "/"
 }
